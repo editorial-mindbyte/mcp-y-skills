@@ -1,0 +1,6 @@
+[project]
+name = "hola-mcp"
+version = "0.1.0"
+description = "Tu primer servidor MCP"
+requires-python = ">=3.10"
+dependencies = ["mcp[cli]==2.3.0"]

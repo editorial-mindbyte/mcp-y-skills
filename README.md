@@ -1,0 +1,33 @@
+# MCP y Skills
+
+Material de trabajo para aprender a **conectar la IA a tus herramientas con MCP** (Model Context Protocol) y a
+**enseñarle tus tareas con Skills**: servidores de ejemplo en Python, skills listas para probar y plantillas.
+
+## Qué necesitas
+- **Python 3.10 o superior** y **[uv](https://docs.astral.sh/uv/)**, para instalar y ejecutar los ejemplos.
+- **Node.js**, solo para el MCP Inspector (`npx`).
+- Un cliente compatible con MCP, por ejemplo Claude Desktop o VS Code.
+
+## Cómo usar los ejemplos
+Cada carpeta de `ejemplos/` es independiente:
+
+```bash
+cd ejemplos/01-hola-mcp
+uv sync                     # instala las dependencias con las versiones fijadas
+uv run mcp dev server.py    # abre el servidor en el MCP Inspector
+```
+
+## Contenido
+| Carpeta | Qué hay |
+|---|---|
+| `ejemplos/01-hola-mcp` | Tu primer servidor: una herramienta en diez líneas |
+
+Se irán añadiendo más ejemplos y skills.
+
+## Versiones
+Los ejemplos usan el SDK oficial de Python `mcp` 2.x (especificación MCP 2026-07-28). Si vienes de un tutorial
+antiguo: `FastMCP` ahora se llama `MCPServer` (`from mcp.server import MCPServer`). Los cambios importantes se
+anotan en [NOVEDADES.md](NOVEDADES.md).
+
+## Licencia
+El código se publica con licencia MIT (ver [LICENSE](LICENSE)).
