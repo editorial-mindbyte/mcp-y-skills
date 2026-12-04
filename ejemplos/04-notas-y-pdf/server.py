@@ -36,7 +36,7 @@ class Coincidencia(BaseModel):
 
 
 def documentos() -> list[Path]:
-    """Los archivos admitidos de la carpeta y subcarpetas."""
+    """Los archivos admitidos de la carpeta."""
     if not CARPETA.is_dir():
         raise ToolError(
             f"No encuentro la carpeta {CARPETA}. "
@@ -57,18 +57,21 @@ def paginas(archivo: Path) -> list[str]:
             for p in PdfReader(archivo).pages
         ]
     return [
-        archivo.read_text(encoding="utf-8", errors="replace")
+        archivo.read_text(
+            encoding="utf-8", errors="replace"
+        )
     ]
 
 
 def dentro_de_la_carpeta(nombre: str) -> Path:
-    """La ruta del archivo, sin dejar salir de la carpeta."""
+    """La ruta del archivo, sin salir de la carpeta."""
     ruta = (CARPETA / nombre).resolve()
     if not ruta.is_relative_to(CARPETA):
         raise ToolError(
-            "Solo puedo leer archivos de la carpeta de notas."
+            "Solo puedo leer la carpeta de notas."
         )
-    if not ruta.is_file() or ruta.suffix.lower() not in TIPOS:
+    tipo = ruta.suffix.lower()
+    if not ruta.is_file() or tipo not in TIPOS:
         raise ToolError(
             f"No encuentro «{nombre}». Usa "
             "buscar_en_documentos para ver los nombres."
@@ -122,7 +125,7 @@ def buscar_en_documentos(
 def leer_documento(
     nombre: Annotated[
         str,
-        Field(description="Nombre del archivo, p. ej. a.pdf"),
+        Field(description="Nombre, p. ej. manual.pdf"),
     ],
     pagina: Annotated[
         int | None,
@@ -134,7 +137,7 @@ def leer_documento(
     if pagina is not None:
         if pagina > len(todas):
             raise ToolError(
-                f"«{nombre}» solo tiene {len(todas)} páginas."
+                f"«{nombre}» tiene {len(todas)} páginas."
             )
         texto = todas[pagina - 1]
     else:
