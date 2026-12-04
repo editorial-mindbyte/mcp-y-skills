@@ -14,13 +14,15 @@ Cada carpeta de `ejemplos/` es independiente:
 ```bash
 cd ejemplos/01-hola-mcp
 uv sync                     # instala las dependencias con las versiones fijadas
+uv run probar.py            # lo prueba sin abrir ninguna app de IA
 uv run mcp dev server.py    # abre el servidor en el MCP Inspector
 ```
 
 ## Contenido
 | Carpeta | Qué hay |
 |---|---|
-| `ejemplos/01-hola-mcp` | Tu primer servidor: una herramienta en diez líneas |
+| `ejemplos/01-hola-mcp` | Tu primer servidor: saluda y cuenta días (capítulo 7) |
+| `ejemplos/02-gastos` | Tu hoja de gastos en CSV: buscar, resumir y anotar (capítulo 8) |
 
 Se irán añadiendo más ejemplos y skills.
 
