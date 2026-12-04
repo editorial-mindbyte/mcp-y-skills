@@ -9,20 +9,23 @@
 Para crear la tuya, copia [PLANTILLA_SKILL.md](PLANTILLA_SKILL.md) en una carpeta nueva como `SKILL.md`.
 
 ## Cómo subir una skill a Claude
-1. Activa **Ejecución de código y creación de archivos** en la configuración de Claude.
+Funciona en todos los planes, también en el gratuito.
+
+1. Activa la ejecución de código en Configuración > Capacidades («Code execution and file
+   creation»; en la configuración nueva se llama «Create and edit files»).
 2. Comprime la **carpeta** de la skill (no solo su contenido): dentro del zip tiene que estar
    `actas-reunion/SKILL.md`.
+   - Windows: botón derecho sobre la carpeta > Comprimir en archivo ZIP, o en la terminal:
+     `tar -a -c -f actas-reunion.zip actas-reunion`
+   - macOS: botón derecho > Comprimir «actas-reunion». Linux: `zip -r actas-reunion.zip actas-reunion`
 
-   ```powershell
-   Compress-Archive -Path actas-reunion -DestinationPath actas-reunion.zip   # Windows
-   ```
-   ```bash
-   zip -r actas-reunion.zip actas-reunion                                     # macOS / Linux
-   ```
-3. En Claude, en el apartado de skills, crea una skill nueva, elige **subir una skill** y
-   selecciona el zip.
+   No uses `Compress-Archive` de Windows PowerShell 5.1: guarda las rutas con `\` y el zip
+   puede no subirse bien.
+3. En Claude: Personalizar (Customize) > Skills > «+» > Crear skill > Subir una skill, y elige el zip.
+4. Comprueba que la skill queda activada (interruptor encendido).
 
-El nombre de la carpeta tiene que coincidir con el `name` del `SKILL.md`.
+Reglas de Claude al subir: el nombre de la carpeta tiene que coincidir con el `name` del
+`SKILL.md`, y la `description` puede tener como mucho **200 caracteres** (el estándar admite 1024).
 
 ## informe-gastos necesita datos de dos meses
 La skill compara con el mes anterior. Usa la hoja de `ejemplos/03-recursos-y-prompts/gastos.csv`,

@@ -1,6 +1,6 @@
 ---
 name: nombre-de-tu-skill
-description: Qué hace la skill y CUÁNDO usarla, con las palabras que usarías al pedirlo. Por ejemplo: «Prepara el acta de una reunión a partir de mis notas, con mi formato. Úsala cuando pida un acta, un resumen de reunión o los acuerdos de una reunión.»
+description: Qué hace la skill y CUÁNDO usarla, con las palabras que usarías al pedirla. Como mucho 200 caracteres (es el límite de Claude).
 ---
 
 # Título de la tarea
@@ -37,7 +37,7 @@ Una o dos frases: para qué sirve y qué resultado tiene que dar.
 Antes de subirla:
 - La carpeta se llama igual que «name»: nombre-de-tu-skill/SKILL.md
 - name: minúsculas, números y guiones; hasta 64 caracteres; sin guion al principio ni al final ni dos seguidos.
-- description: hasta 1024 caracteres; di qué hace y cuándo usarla.
+- description: hasta 200 caracteres en Claude (el estándar admite 1024); di qué hace y cuándo usarla.
 - Opcional: scripts/ (programas), references/ (documentación que se lee si hace falta), assets/ (plantillas, imágenes).
 - Mantén este archivo por debajo de 500 líneas; lo largo, a references/.
 - Comprime la CARPETA (no solo su contenido) y súbela en el apartado de skills de Claude.
