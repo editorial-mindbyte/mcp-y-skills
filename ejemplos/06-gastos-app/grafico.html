@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <title>Gastos del mes</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; color: #1f2430; background: transparent; }
-  body.oscuro { color: #eef0f5; }
+  body {
+    font-family: system-ui, sans-serif;
+    margin: 0; padding: 16px;
+    color: #1f2430; background: transparent;
+  }
+  body.oscuro { color: #eef0f5; background: #262624; }
   h1 { font-size: 16px; margin: 0 0 12px; }
-  .fila { display: grid; grid-template-columns: 90px 1fr 80px; align-items: center; gap: 8px; margin: 6px 0; }
-  .barra { height: 18px; border-radius: 4px; background: #e8960c; transition: width .6s ease; width: 0; }
-  .importe { text-align: right; font-variant-numeric: tabular-nums; }
+  .fila {
+    display: grid; grid-template-columns: 90px 1fr 80px;
+    align-items: center; gap: 8px; margin: 6px 0;
+  }
+  .barra {
+    height: 18px; border-radius: 4px; width: 0;
+    background: #e8960c; transition: width .6s ease;
+  }
+  .importe {
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
   .nota { opacity: .7; font-size: 13px; margin-top: 12px; }
 </style>
 </head>
@@ -18,62 +30,91 @@
 <div id="barras"></div>
 <p class="nota" id="nota"></p>
 <script>
-  // Sin librerías: hablamos con la app (Claude) con mensajes JSON-RPC.
+  // Sin librerías: hablamos con la app (Claude) con
+  // mensajes JSON-RPC, a través de postMessage.
   let siguienteId = 1;
   const pendientes = {};
 
   function pedir(method, params) {
     const id = siguienteId++;
-    window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
-    return new Promise(resolve => { pendientes[id] = resolve; });
+    const msg = { jsonrpc: "2.0", id, method, params };
+    window.parent.postMessage(msg, "*");
+    return new Promise(ok => { pendientes[id] = ok; });
   }
 
   function avisar(method, params) {
-    window.parent.postMessage({ jsonrpc: "2.0", method, params: params || {} }, "*");
+    const msg = { jsonrpc: "2.0", method,
+                  params: params || {} };
+    window.parent.postMessage(msg, "*");
   }
 
   function euros(n) {
-    return n.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+    return n.toLocaleString("es-ES",
+      { style: "currency", currency: "EUR" });
   }
 
   function pintar(resumen) {
     document.getElementById("titulo").textContent =
-      "Gastos de " + resumen.mes + ": " + euros(resumen.total);
-    const categorias = Object.entries(resumen.por_categoria).sort((a, b) => b[1] - a[1]);
-    const maximo = Math.max(...categorias.map(c => c[1]), 1);
+      "Gastos de " + resumen.mes + ": " +
+      euros(resumen.total);
+    const categorias = Object.entries(resumen.por_categoria)
+      .sort((a, b) => b[1] - a[1]);
+    const importes = categorias.map(c => c[1]);
+    const maximo = Math.max(...importes, 1);
     const caja = document.getElementById("barras");
     caja.innerHTML = "";
     for (const [nombre, importe] of categorias) {
       const fila = document.createElement("div");
       fila.className = "fila";
-      fila.innerHTML = '<span></span><div class="barra"></div><span class="importe"></span>';
+      fila.innerHTML = '<span></span><div class="barra">' +
+        '</div><span class="importe"></span>';
       fila.children[0].textContent = nombre;
       fila.children[2].textContent = euros(importe);
       caja.appendChild(fila);
-      requestAnimationFrame(() => { fila.children[1].style.width = (100 * importe / maximo) + "%"; });
+      const ancho = (100 * importe / maximo) + "%";
+      requestAnimationFrame(() => {
+        fila.children[1].style.width = ancho;
+      });
     }
-    document.getElementById("nota").textContent = resumen.num_gastos + " gastos en total.";
+    document.getElementById("nota").textContent =
+      resumen.num_gastos + " gastos en total.";
   }
 
   window.addEventListener("message", (e) => {
     const m = e.data;
     if (!m || m.jsonrpc !== "2.0") return;
-    if (m.id in pendientes) {                 // respuesta a una petición nuestra
+    if (m.id in pendientes) {   // respuesta a una petición
       pendientes[m.id](m.result);
       delete pendientes[m.id];
-    } else if (m.method === "ui/notifications/tool-result") {
-      if (m.params && m.params.structuredContent) pintar(m.params.structuredContent);
+    } else if (m.method ===
+               "ui/notifications/tool-result") {
+      const datos = m.params && m.params.structuredContent;
+      if (datos) pintar(datos);
     }
   });
 
-  // 1) Nos presentamos, 2) esperamos la respuesta, 3) avisamos de que estamos listos.
+  // 1) Nos presentamos, 2) esperamos la respuesta,
+  // 3) avisamos de que estamos listos.
   pedir("ui/initialize", {
     protocolVersion: "2026-01-26",
-    clientInfo: { name: "Gráfico de gastos", version: "0.1.0" },
+    clientInfo: { name: "Gráfico de gastos",
+                  version: "0.1.0" },
     appCapabilities: {}
   }).then((r) => {
-    if (r && r.hostContext && r.hostContext.theme === "dark") document.body.classList.add("oscuro");
+    const ctx = (r && r.hostContext) || {};
+    if (ctx.theme === "dark") {
+      document.body.classList.add("oscuro");
+    }
     avisar("ui/notifications/initialized");
+    // 4) Cada vez que cambie de tamaño, se lo decimos a la
+    // app para que no lo corte.
+    new ResizeObserver(() => {
+      const caja = document.body.getBoundingClientRect();
+      avisar("ui/notifications/size-changed", {
+        width: Math.ceil(caja.width),
+        height: Math.ceil(caja.height)
+      });
+    }).observe(document.body);
   });
 </script>
 </body>

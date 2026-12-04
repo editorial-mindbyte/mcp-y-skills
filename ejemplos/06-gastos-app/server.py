@@ -1,11 +1,13 @@
-"""Servidor de gastos con un gráfico dentro del chat (MCP Apps, clase 19).
+"""Servidor de gastos con un gráfico dentro del chat.
 
-La herramienta grafico_mes devuelve el resumen del mes, como siempre, y
-además apunta a una pequeña página (grafico.html) que las apps compatibles,
-como Claude, muestran dentro del chat. Las que no lo admiten reciben el
-resumen en texto, así que la herramienta sirve en todas.
+MCP Apps, capítulo 12. La herramienta grafico_mes devuelve
+el resumen del mes, como siempre, y además apunta a una
+pequeña página (grafico.html) que las apps compatibles,
+como Claude, muestran dentro del chat. Las que no lo
+admiten reciben el resumen en texto: sirve en todas.
 
 Pruébalo sin Claude:   uv run probar.py
+En Claude:             uv run servidor_http.py (y túnel)
 """
 import csv
 import os
@@ -20,7 +22,9 @@ from mcp_types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 CARPETA = Path(__file__).parent
-ARCHIVO = Path(os.environ.get("GASTOS_CSV", CARPETA / "gastos.csv"))
+ARCHIVO = Path(
+    os.environ.get("GASTOS_CSV", CARPETA / "gastos.csv")
+)
 PAGINA = "ui://gastos/grafico.html"
 
 apps = Apps()
@@ -38,19 +42,30 @@ class Resumen(BaseModel):
     annotations=ToolAnnotations(read_only_hint=True),
 )
 def grafico_mes(
-    mes: Annotated[str, Field(description="Mes en formato AAAA-MM")],
+    mes: Annotated[
+        str, Field(description="Mes en formato AAAA-MM")
+    ],
 ) -> Resumen:
-    """Muestra un gráfico de barras con los gastos del mes por categoría."""
+    """Muestra un gráfico de barras con los gastos del mes
+    por categoría."""
     try:
         date.fromisoformat(mes + "-01")
     except ValueError:
-        raise ToolError(f"El mes «{mes}» no es válido. Usa AAAA-MM, p. ej. 2026-11.")
+        raise ToolError(
+            f"El mes «{mes}» no es válido. "
+            "Usa AAAA-MM, por ejemplo 2026-11."
+        )
     with open(ARCHIVO, encoding="utf-8", newline="") as f:
-        gastos = [g for g in csv.DictReader(f) if g["fecha"].startswith(mes)]
+        gastos = [
+            g for g in csv.DictReader(f)
+            if g["fecha"].startswith(mes)
+        ]
     por_categoria: dict[str, float] = {}
     for g in gastos:
-        suma = por_categoria.get(g["categoria"], 0) + float(g["importe"])
-        por_categoria[g["categoria"]] = round(suma, 2)
+        cat = g["categoria"]
+        importe = float(g["importe"])
+        suma = por_categoria.get(cat, 0) + importe
+        por_categoria[cat] = round(suma, 2)
     return Resumen(
         mes=mes,
         total=round(sum(por_categoria.values()), 2),

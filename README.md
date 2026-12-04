@@ -26,7 +26,7 @@ uv run mcp dev server.py    # abre el servidor en el MCP Inspector
 | `ejemplos/03-recursos-y-prompts` | El servidor de gastos con recursos y un prompt de informe mensual |
 | `ejemplos/04-notas-y-pdf` | Busca y lee en tus notas y PDF (con pypdf), sin salir de la carpeta |
 | `ejemplos/05-tiempo-aemet` | Previsión de AEMET con la clave en una variable de entorno |
-| `ejemplos/06-gastos-app` | Un gráfico de tus gastos dentro del chat (MCP Apps) |
+| `ejemplos/06-gastos-app` | Un gráfico de tus gastos dentro del chat (MCP Apps, capítulo 12); `servidor_http.py` para probarlo en Claude |
 | `ejemplos/07-agente` | Tu primer agente en Python: con Ollama (gratis) o con la API de Claude |
 | `skills/` | Skills de ejemplo: actas, facturas e informe de gastos (ver [skills/README.md](skills/README.md)) |
 
