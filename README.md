@@ -21,7 +21,7 @@ uv run mcp dev server.py    # abre el servidor en el MCP Inspector
 ## Contenido
 | Carpeta | Qué hay |
 |---|---|
-| `ejemplos/01-hola-mcp` | Tu primer servidor: saluda y cuenta días (capítulo 7) |
+| `ejemplos/01-hola-mcp` | Tu primer servidor: saluda y cuenta días (capítulo 7); por HTTP y por internet (capítulo 11) |
 | `ejemplos/02-gastos` | Tu hoja de gastos en CSV: buscar, resumir y anotar (capítulo 8) |
 | `ejemplos/03-recursos-y-prompts` | El servidor de gastos con recursos y un prompt de informe mensual |
 | `ejemplos/04-notas-y-pdf` | Busca y lee en tus notas y PDF (con pypdf), sin salir de la carpeta |
