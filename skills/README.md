@@ -6,6 +6,8 @@
 | `factura-simple` | Facturas de autónomo con plantilla; las cuentas las hace un script | 22 |
 | `informe-gastos` | Informe mensual con el servidor de gastos (MCP) | 23 |
 
+Para crear la tuya, copia [PLANTILLA_SKILL.md](PLANTILLA_SKILL.md) en una carpeta nueva como `SKILL.md`.
+
 ## Cómo subir una skill a Claude
 1. Activa **Ejecución de código y creación de archivos** en la configuración de Claude.
 2. Comprime la **carpeta** de la skill (no solo su contenido): dentro del zip tiene que estar
