@@ -1,8 +1,10 @@
 """Servidor de gastos con recursos y prompts (clase 15).
 
 Es el servidor de 02-gastos con dos añadidos:
-- Recursos: datos que se leen (las categorías y los gastos de un mes).
-- Un prompt: la plantilla del informe mensual, que eliges tú.
+- Recursos: datos que se leen (las categorías y los
+  gastos de un mes).
+- Un prompt: la plantilla del informe mensual, que eliges
+  tú.
 
 Pruébalo sin Claude:   uv run probar.py
 """
@@ -164,7 +166,8 @@ def gastos_del_mes(mes: str) -> str:
     """Los gastos de un mes (AAAA-MM), uno por línea."""
     comprobar_mes(mes)
     lineas = [
-        f"{g.fecha} · {g.concepto} · {g.categoria} · {g.importe:.2f} €"
+        f"{g.fecha} · {g.concepto} · {g.categoria}"
+        f" · {g.importe:.2f} €"
         for g in leer_gastos()
         if g.fecha.startswith(mes)
     ]
@@ -183,8 +186,8 @@ def informe_mensual(
     return (
         f"Hazme un informe de mis gastos de {mes}.\n"
         "1. Usa resumen_mes para el total y el reparto.\n"
-        "2. Usa buscar_gastos para ver los gastos más altos.\n"
-        "3. Termina con tres consejos concretos para ahorrar.\n"
+        "2. Usa buscar_gastos para ver los más altos.\n"
+        "3. Termina con tres consejos para ahorrar.\n"
         "Sé breve: una tabla y unas pocas frases."
     )
 
