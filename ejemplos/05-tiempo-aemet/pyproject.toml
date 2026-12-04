@@ -1,0 +1,9 @@
+[project]
+name = "tiempo-aemet-mcp"
+version = "0.1.0"
+description = "Servidor MCP con la previsión del tiempo de AEMET"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx==0.29.0",
+    "mcp[cli]==2.3.0",
+]

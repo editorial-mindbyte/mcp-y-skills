@@ -1,0 +1,6 @@
+[project]
+name = "primer-agente"
+version = "0.1.0"
+description = "Tu primer agente en Python que usa tu servidor de gastos"
+requires-python = ">=3.10"
+dependencies = ["mcp[cli]==2.3.0", "anthropic==2.17.0", "ollama==0.6.5"]

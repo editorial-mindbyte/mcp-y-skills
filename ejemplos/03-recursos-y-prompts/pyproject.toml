@@ -1,0 +1,6 @@
+[project]
+name = "gastos-recursos-prompts"
+version = "0.1.0"
+description = "Servidor de gastos con recursos y prompts"
+requires-python = ">=3.10"
+dependencies = ["mcp[cli]==2.3.0"]
