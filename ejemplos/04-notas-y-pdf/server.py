@@ -21,7 +21,8 @@ CARPETA = Path(
 TIPOS = {".txt", ".md", ".pdf"}
 MAX_CARACTERES = 6000  # no le metemos a la IA un libro entero de golpe
 
-mcp = MCPServer("Notas")
+# dependencies: lo que mcp install tiene que instalar para Claude Desktop, además de mcp
+mcp = MCPServer("Notas", dependencies=["pypdf==7.2.0"])
 
 
 class Coincidencia(BaseModel):

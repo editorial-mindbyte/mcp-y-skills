@@ -20,7 +20,8 @@ from pydantic import BaseModel, Field
 
 API = "https://opendata.aemet.es/opendata/api"
 
-mcp = MCPServer("Tiempo")
+# dependencies: lo que mcp install tiene que instalar para Claude Desktop, además de mcp
+mcp = MCPServer("Tiempo", dependencies=["httpx==0.29.0"])
 
 
 class Municipio(BaseModel):
