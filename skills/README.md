@@ -1,18 +1,17 @@
 # Skills de ejemplo
 
-| Carpeta | Qué hace | Clase |
+| Carpeta | Qué hace | Capítulo |
 |---|---|---|
-| `actas-reunion` | Convierte notas de una reunión en un acta con tu formato | 21 |
-| `factura-simple` | Facturas de autónomo con plantilla; las cuentas las hace un script | 22 |
-| `informe-gastos` | Informe mensual con el servidor de gastos (MCP) | 23 |
+| `actas-reunion` | Convierte notas de una reunión en un acta con tu formato | 14 |
+| `factura-simple` | Facturas de autónomo con plantilla; las cuentas las hace un script | 15 |
+| `informe-gastos` | Informe mensual con el servidor de gastos (MCP) | 16 |
 
 Para crear la tuya, copia [PLANTILLA_SKILL.md](PLANTILLA_SKILL.md) en una carpeta nueva como `SKILL.md`.
 
 ## Cómo subir una skill a Claude
 Funciona en todos los planes, también en el gratuito.
 
-1. Activa la ejecución de código en Configuración > Capacidades («Code execution and file
-   creation»; en la configuración nueva se llama «Create and edit files»).
+1. Activa «Crear y editar archivos» en Ajustes > Capacidades.
 2. Comprime la **carpeta** de la skill (no solo su contenido): dentro del zip tiene que estar
    `actas-reunion/SKILL.md`.
    - Windows: botón derecho sobre la carpeta > Comprimir en archivo ZIP, o en la terminal:
@@ -21,7 +20,8 @@ Funciona en todos los planes, también en el gratuito.
 
    No uses `Compress-Archive` de Windows PowerShell 5.1: guarda las rutas con `\` y el zip
    puede no subirse bien.
-3. En Claude: Personalizar (Customize) > Skills > «+» > Crear skill > Subir una skill, y elige el zip.
+3. En Claude: Plugins > Añadir > Subir plugin, y elige el zip (en la versión anterior de la app:
+   Personalizar > Skills).
 4. Comprueba que la skill queda activada (interruptor encendido).
 
 Reglas de Claude al subir: el nombre de la carpeta tiene que coincidir con el `name` del

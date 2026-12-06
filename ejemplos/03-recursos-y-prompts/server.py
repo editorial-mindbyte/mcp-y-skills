@@ -1,4 +1,4 @@
-"""Servidor de gastos con recursos y prompts (clase 15).
+"""Servidor de gastos con recursos y prompts (capítulo 9).
 
 Es el servidor de 02-gastos con dos añadidos:
 - Recursos: datos que se leen (las categorías y los

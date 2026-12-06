@@ -40,5 +40,5 @@ Antes de subirla:
 - description: hasta 200 caracteres en Claude (el estándar admite 1024); di qué hace y cuándo usarla.
 - Opcional: scripts/ (programas), references/ (documentación que se lee si hace falta), assets/ (plantillas, imágenes).
 - Mantén este archivo por debajo de 500 líneas; lo largo, a references/.
-- Comprime la CARPETA (no solo su contenido) y súbela en el apartado de skills de Claude.
+- Comprime la CARPETA (no solo su contenido) y súbela en Claude: Plugins > Añadir > Subir plugin.
 -->

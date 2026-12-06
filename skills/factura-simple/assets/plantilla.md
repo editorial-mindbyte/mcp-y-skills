@@ -23,4 +23,5 @@
 | Retención IRPF ({irpf_porcentaje} %) | −{irpf} € |
 | **Total a pagar** | **{total} €** |
 
-**Forma de pago:** transferencia a {iban} en un plazo de {plazo} días.
+**Forma de pago:** transferencia a {iban} en un plazo
+de {plazo} días.

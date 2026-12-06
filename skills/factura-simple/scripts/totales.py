@@ -6,11 +6,13 @@ Uso:
          [--iva 21] [--irpf 15]
 
 Los importes van sin IVA, con coma o punto decimal
-(«450,50» o «450.50»).
+(«450,50» o «450.50»). También valen los puntos de
+miles: «1.200» o «1.200,50».
 """
 import argparse
 import json
-from decimal import ROUND_HALF_UP, Decimal
+import re
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 
 def euros(valor: Decimal) -> Decimal:
@@ -18,6 +20,21 @@ def euros(valor: Decimal) -> Decimal:
     return valor.quantize(
         Decimal("0.01"), rounding=ROUND_HALF_UP
     )
+
+
+def leer_importe(texto: str) -> Decimal | None:
+    """«1.200,50», «1200.50» o «1.200 €» → Decimal."""
+    texto = texto.replace("€", "").strip()
+    if "," in texto:
+        # Coma decimal: los puntos son de miles.
+        texto = texto.replace(".", "").replace(",", ".")
+    elif re.fullmatch(r"\d{1,3}(\.\d{3})+", texto):
+        # «1.200» o «12.000.000»: puntos de miles.
+        texto = texto.replace(".", "")
+    try:
+        return Decimal(texto)
+    except InvalidOperation:
+        return None
 
 
 def leer_linea(texto: str) -> dict:
@@ -28,7 +45,12 @@ def leer_linea(texto: str) -> dict:
             f"Falta el «;» en «{texto}». "
             'Formato: "Concepto;importe"'
         )
-    numero = Decimal(importe.strip().replace(",", "."))
+    numero = leer_importe(importe.strip())
+    if numero is None:
+        raise ValueError(
+            f"Importe no válido en «{texto}». "
+            "Escríbelo así: 1200 o 1200,50"
+        )
     return {"concepto": concepto.strip(),
             "importe": euros(numero)}
 

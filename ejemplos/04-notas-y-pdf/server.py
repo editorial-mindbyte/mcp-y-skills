@@ -1,4 +1,4 @@
-"""Servidor MCP para buscar en tus notas y PDF (clase 16).
+"""Servidor MCP para buscar en tus notas y PDF (capítulo 9).
 
 Lee una carpeta con archivos .txt, .md y .pdf. Por defecto,
 la carpeta «documentos» de este ejemplo; para usar la tuya,
