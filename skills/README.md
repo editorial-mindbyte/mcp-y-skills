@@ -14,7 +14,7 @@ Funciona en todos los planes, también en el gratuito.
 1. Activa «Crear y editar archivos» en Ajustes > Capacidades.
 2. Comprime la **carpeta** de la skill (no solo su contenido): dentro del zip tiene que estar
    `actas-reunion/SKILL.md`.
-   - Windows: botón derecho sobre la carpeta > Comprimir en archivo ZIP, o en la terminal:
+   - Windows: botón derecho sobre la carpeta > Mostrar más opciones > Enviar a > Carpeta comprimida (en zip), o en la terminal:
      `tar -a -c -f actas-reunion.zip actas-reunion`
    - macOS: botón derecho > Comprimir «actas-reunion». Linux: `zip -r actas-reunion.zip actas-reunion`
 
