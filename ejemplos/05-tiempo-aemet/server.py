@@ -19,7 +19,7 @@ from typing import Annotated
 import httpx
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp_types import ToolAnnotations
+from mcp.types import ToolAnnotations
 from pydantic import BaseModel, Field
 
 API = "https://opendata.aemet.es/opendata/api"
