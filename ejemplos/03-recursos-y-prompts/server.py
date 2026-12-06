@@ -120,7 +120,7 @@ def anotar_gasto(
     categoria: Categoria,
     importe: Annotated[
         float,
-        Field(gt=0, description="En euros, p. ej. 12.5"),
+        Field(gt=0, description="En euros, p. ej. 12.50"),
     ],
     fecha: Annotated[
         str | None,
@@ -149,7 +149,9 @@ def anotar_gasto(
         escritor = csv.DictWriter(f, fieldnames=COLUMNAS)
         if nuevo:
             escritor.writeheader()
-        escritor.writerow(gasto.model_dump())
+        fila = gasto.model_dump()
+        fila["importe"] = f"{gasto.importe:.2f}"  # 12.50
+        escritor.writerow(fila)
     return gasto
 
 
