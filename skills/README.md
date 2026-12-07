@@ -5,6 +5,7 @@
 | `actas-reunion` | Convierte notas de una reunión en un acta con tu formato | 14 |
 | `factura-simple` | Facturas de autónomo con plantilla; las cuentas las hace un script | 15 |
 | `informe-gastos` | Informe mensual con el servidor de gastos (MCP) | 16 |
+| `resumen-semanal` | Notas sueltas de la semana → resumen con tu formato (trabajo o personal) | Curso, clase 22 |
 
 Para crear la tuya, copia [PLANTILLA_SKILL.md](PLANTILLA_SKILL.md) en una carpeta nueva como `SKILL.md`.
 
