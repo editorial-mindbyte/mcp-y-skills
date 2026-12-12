@@ -23,7 +23,10 @@ Funciona en todos los planes, también en el gratuito.
    puede no subirse bien.
 3. En Claude: Plugins > Añadir > Subir plugin, y elige el zip (en la versión anterior de la app:
    Personalizar > Skills).
-4. Comprueba que la skill queda activada (interruptor encendido).
+4. Comprueba que su ficha pone «Añadido» (si la deshabilitaste, vuelve a activarla desde su menú ···).
+
+Para cambiarla: corrige el `SKILL.md`, vuelve a comprimir la carpeta y, en Plugins > Skills, menú ··· de la
+skill > Subir nueva versión. La versión anterior queda en el historial.
 
 Reglas de Claude al subir: el nombre de la carpeta tiene que coincidir con el `name` del
 `SKILL.md`, y la `description` puede tener como mucho **200 caracteres** (el estándar admite 1024).
