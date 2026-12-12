@@ -161,7 +161,7 @@ def prevision(
     ],
     dias: Annotated[int, Field(ge=1, le=7)] = 3,
 ) -> list[Dia]:
-    """Previsión diaria de un municipio (1 a 7 días).
+    """Previsión de AEMET de un municipio (1 a 7 días).
 
     prob_lluvia es la probabilidad más alta del día, en %.
     Si no sabes el código, usa antes buscar_municipio.
