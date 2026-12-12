@@ -11,8 +11,8 @@ y en otra terminal, en una sola línea:
 
 Añade la dirección, terminada en /mcp, como conector
 personalizado. Si cambias grafico.html, reinicia el
-servidor y pulsa «Actualizar lista de herramientas» en la
-ficha del conector: Claude guarda una copia de la página.
+servidor, recarga la página de Claude en el navegador (F5)
+y abre un chat nuevo: Claude guarda una copia de la página.
 Solo con datos de ejemplo: el túnel no tiene contraseña.
 """
 from server import mcp
