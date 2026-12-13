@@ -1,6 +1,6 @@
 ---
 name: resumen-semanal
-description: Convierte notas sueltas de la semana en un resumen con tu formato: lo importante, hecho, en marcha, bloqueos y próxima semana. Úsala cuando el usuario pida resumir su semana.
+description: Convierte notas sueltas en un resumen semanal con tu formato. Úsala cuando pidan resumir la semana o unas notas, para el trabajo o para lo personal: la comunidad de vecinos, el AMPA, un club.
 ---
 
 # Resumen semanal

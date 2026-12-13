@@ -7,6 +7,10 @@
 | `informe-gastos` | Informe mensual con el servidor de gastos (MCP) | 16 |
 | `resumen-semanal` | Notas sueltas de la semana → resumen con tu formato (trabajo o personal) | Curso, clase 22 |
 
+**resumen-semanal** ya trae la descripción afinada (versión 2). En la clase 22 se parte de la primera,
+«Úsala cuando el usuario pida resumir su semana»: con ella, «Resume esto para el grupo de la comunidad» no
+cargaba la skill. Si quieres repetir la prueba de la clase, pon esa línea en la `description` y súbela.
+
 Para crear la tuya, copia [PLANTILLA_SKILL.md](PLANTILLA_SKILL.md) en una carpeta nueva como `SKILL.md`.
 
 ## Cómo subir una skill a Claude
