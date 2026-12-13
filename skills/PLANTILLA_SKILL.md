@@ -41,4 +41,6 @@ Antes de subirla:
 - Opcional: scripts/ (programas), references/ (documentación que se lee si hace falta), assets/ (plantillas, imágenes).
 - Mantén este archivo por debajo de 500 líneas; lo largo, a references/.
 - Comprime la CARPETA (no solo su contenido) y súbela en Claude: Plugins > Añadir > Subir plugin.
+Después de subirla (clase 22): pruébala con tres peticiones escritas de forma distinta, cada una en un chat nuevo.
+Si alguna no la usa, añade a la description las palabras de esa petición y, en Plugins > Skills, menú ··· > Subir nueva versión.
 -->

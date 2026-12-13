@@ -9,7 +9,9 @@
 
 **resumen-semanal** ya trae la descripción afinada (versión 2). En la clase 22 se parte de la primera,
 «Úsala cuando el usuario pida resumir su semana»: con ella, «Resume esto para el grupo de la comunidad» no
-cargaba la skill. Si quieres repetir la prueba de la clase, pon esa línea en la `description` y súbela.
+cargaba la skill. Si quieres repetir la prueba de la clase, pon esta `description` y súbela:
+
+    description: Convierte notas sueltas de la semana en un resumen con tu formato: lo importante, hecho, en marcha, bloqueos y próxima semana. Úsala cuando el usuario pida resumir su semana.
 
 Para crear la tuya, copia [PLANTILLA_SKILL.md](PLANTILLA_SKILL.md) en una carpeta nueva como `SKILL.md`.
 
