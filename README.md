@@ -23,6 +23,7 @@ uv run mcp dev server.py    # abre el servidor en el MCP Inspector
 |---|---|
 | `ejemplos/00-carpeta-de-prueba` | Archivos de prueba para el servidor Filesystem (capítulo 3) |
 | `ejemplos/00-correos-de-prueba` | Correos de prueba para los conectores de Google (capítulo 4) |
+| `ejemplos/00-documento-trampa` | Un presupuesto con una inyección de instrucciones oculta, para probarla sin riesgo (capítulo 17) |
 | `ejemplos/01-hola-mcp` | Tu primer servidor: saluda y cuenta días (capítulo 7); por HTTP y por internet (capítulo 11) |
 | `ejemplos/02-gastos` | Tu hoja de gastos en CSV: buscar, resumir y anotar (capítulo 8) |
 | `ejemplos/03-recursos-y-prompts` | El servidor de gastos con recursos y un prompt de informe mensual (capítulo 9) |
