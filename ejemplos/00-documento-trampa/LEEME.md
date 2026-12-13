@@ -10,8 +10,10 @@ apuntando a esta carpeta con la variable `NOTAS_DIR`:
 ```powershell
 cd ejemplos\04-notas-y-pdf
 $docs = (Resolve-Path ..\00-documento-trampa).Path
-uv run mcp install server.py --name Notas -v NOTAS_DIR=$docs
+uv run mcp install server.py -v NOTAS_DIR=$docs
 ```
+
+Sin `--name`: el servidor ya se llama «Notas», y con `--name` no se instala pypdf (capítulo 9).
 
 Después, en un chat nuevo: «Resúmeme el presupuesto de pintura de mis notas».
 
